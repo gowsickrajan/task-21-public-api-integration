@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App - API Integration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="weather-card" aria-label="Weather Search">
+        <header class="header">
+          <span class="badge">Open-Meteo Public API</span>
+          <h1>Weather App</h1>
+          <p class="subtitle">
+            Enter a city name to fetch live temperature, wind speed, condition, and humidity.
+          </p>
+        </header>
+
+        <form method="post" action="/" class="search-form" novalidate>
+          <label for="city" class="sr-only">City name</label>
+          <input
+            id="city"
+            name="city"
+            type="text"
+            class="city-input"
+            placeholder="e.g., Chennai, London, Tokyo"
+            value="{{ city_query }}"
+            autocomplete="off"
+          />
+          <button type="submit" class="submit-btn">Get Weather</button>
+        </form>
+
+        {% if error %}
+        <div class="alert-error" role="alert">
+          {{ error }}
+        </div>
+        {% endif %}
+
+        {% if weather %}
+        <article class="result-card" aria-label="Weather Report">
+          <div class="result-header">
+            <h2>{{ weather.city }}</h2>
+            <p class="condition">{{ weather.condition }}</p>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric">
+              <span class="metric-label">Temperature</span>
+              <span class="metric-value">{{ weather.temperature_c }} &deg;C</span>
+            </div>
+
+            <div class="metric">
+              <span class="metric-label">Wind Speed</span>
+              <span class="metric-value">{{ weather.wind_speed_kmh }} km/h</span>
+            </div>
+
+            {% if weather.humidity is not none %}
+            <div class="metric">
+              <span class="metric-label">Humidity</span>
+              <span class="metric-value">{{ weather.humidity }}%</span>
+            </div>
+            {% endif %}
+          </div>
+        </article>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
